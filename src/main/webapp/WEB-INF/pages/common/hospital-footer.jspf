@@ -1,0 +1,76 @@
+<c:set var="portalBase" value="user" />
+<c:if test="${sessionScope.authUser.role == 'ADMIN'}"><c:set var="portalBase" value="admin" /></c:if>
+<c:if test="${sessionScope.authUser.role == 'STAFF'}"><c:set var="portalBase" value="staff" /></c:if>
+<c:set var="appointmentPath" value="/home" />
+<c:if test="${portalBase != 'admin'}"><c:set var="appointmentPath" value="/${portalBase}/appointments" /></c:if>
+<c:set var="billingPath" value="/home" />
+<c:if test="${portalBase != 'admin'}"><c:set var="billingPath" value="/${portalBase}/bills" /></c:if>
+<footer class="site-footer">
+    <div class="footer-shell">
+        <div class="footer-main">
+            <section class="footer-brand-block">
+                <a class="footer-logo" href="${pageContext.request.contextPath}/home">
+                    <span class="footer-logo-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+                    <span>MediCare Hospital</span>
+                </a>
+                <p>Providing quality healthcare services with compassionate doctors, modern facilities, and patient-first support.</p>
+                <ul class="footer-contact-list">
+                    <li><i class="fa-solid fa-phone-volume"></i><a href="tel:+9779800000000">Emergency: +977 9800000000</a></li>
+                    <li><i class="fa-solid fa-envelope"></i><a href="mailto:care@medicarehospital.com">care@medicarehospital.com</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i><span>Kathmandu, Nepal</span></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Quick Links</h2>
+                <ul class="footer-links">
+                    <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+                    <li><a href="${pageContext.request.contextPath}/home">About Us</a></li>
+                    <li><a href="${pageContext.request.contextPath}/${portalBase}/doctors">Services</a></li>
+                    <li><a href="${pageContext.request.contextPath}/${portalBase}/doctors">Doctors</a></li>
+                    <li><a href="${pageContext.request.contextPath}${appointmentPath}">Appointments</a></li>
+                    <li><a href="mailto:care@medicarehospital.com">Contact</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Our Services</h2>
+                <ul class="footer-links">
+                    <li><a href="${pageContext.request.contextPath}${appointmentPath}">Emergency Care</a></li>
+                    <li><a href="${pageContext.request.contextPath}/${portalBase}/doctors">Cardiology</a></li>
+                    <li><a href="${pageContext.request.contextPath}/${portalBase}/doctors">Neurology</a></li>
+                    <li><a href="${pageContext.request.contextPath}/${portalBase}/doctors">Orthopedics</a></li>
+                    <li><a href="${pageContext.request.contextPath}${billingPath}">Laboratory</a></li>
+                    <li><a href="${pageContext.request.contextPath}${billingPath}">Pharmacy</a></li>
+                </ul>
+            </section>
+
+            <section class="footer-hours-block">
+                <h2>Working Hours</h2>
+                <ul class="footer-hours">
+                    <li><span>Sunday - Friday</span><strong>8:00 AM - 8:00 PM</strong></li>
+                    <li><span>Saturday</span><strong>Emergency Only</strong></li>
+                </ul>
+                <form class="footer-newsletter" data-newsletter>
+                    <label for="footer-email">Newsletter</label>
+                    <div>
+                        <input id="footer-email" type="email" name="newsletterEmail" placeholder="Email address" aria-label="Email address">
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <span class="footer-newsletter-message" aria-live="polite"></span>
+                </form>
+                <div class="footer-socials" aria-label="Social media links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MediCare Hospital. All Rights Reserved.</p>
+            <p>Designed by Hospital Management System Team</p>
+        </div>
+    </div>
+</footer>

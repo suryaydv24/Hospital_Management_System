@@ -1,0 +1,6 @@
+<c:if test="${not empty sessionScope.flashMessage}">
+    <div class="alert ${sessionScope.flashType}">${sessionScope.flashMessage}</div>
+    <c:remove var="flashMessage" scope="session" />
+    <c:remove var="flashType" scope="session" />
+</c:if>
+<c:if test="${not empty error}"><div class="alert error">${error}</div></c:if>
