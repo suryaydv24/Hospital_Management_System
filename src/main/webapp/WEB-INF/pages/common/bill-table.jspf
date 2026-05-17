@@ -1,1 +1,80 @@
-<section class="panel"><form class="search"><input name="q" value="${param.q}" placeholder="Search bills"><button class="button ghost" type="submit">Search</button></form><table><thead><tr><th>Patient</th><th>Description</th><th>Amount</th><th>Status</th><th>Date</th><c:if test="${authUser.role == 'STAFF'}"><th>Actions</th></c:if></tr></thead><tbody><c:forEach var="b" items="${bills}"><tr><td>${b.patientName}</td><td>${b.description}</td><td>${b.amount}</td><td><span class="badge">${b.status}</span></td><td>${b.billDate}</td><c:if test="${authUser.role == 'STAFF'}"><td class="row-actions"><a class="button small" href="?editId=${b.id}">Update</a><form method="post" data-confirm="Delete this bill?"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${b.id}"><button class="button danger small" type="submit">Delete</button></form></td></c:if></tr></c:forEach></tbody></table></section>
+<section class="panel">
+    <form class="search">
+        <input name="q" value="${param.q}" placeholder="Search bills by ID, patient, status, or reference">
+        <button class="button ghost" type="submit">Search</button>
+    </form>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <c:forEach var="b" items="${bills}">
+            <tr>
+                <td>${b.id}</td>
+                <td>${b.patientName}</td>
+                <td>${b.description}</td>
+                <td>Rs. ${b.amount}</td>
+                <td><span class="badge ${b.status == 'PAID' ? 'paid' : 'unpaid'}">${b.status}</span></td>
+                <td>
+                    <div class="payment-summary">
+                        <strong>${b.paymentMethodLabel}</strong>
+                        <c:if test="${not empty b.paymentReference}">
+                            <span>Ref: ${b.paymentReference}</span>
+                        </c:if>
+                        <c:if test="${not empty b.paidAt}">
+                            <span>Paid: ${b.paidAt}</span>
+                        </c:if>
+                    </div>
+                </td>
+                <td>${b.billDate}</td>
+                <td class="bill-actions">
+                    <a class="button small" href="${pageContext.request.contextPath}/${authUser.role == 'STAFF' ? 'staff' : 'user'}/bill-generate?id=${b.id}">Generate Bill</a>
+                    <c:if test="${b.status == 'UNPAID'}">
+                        <form method="post" class="payment-form" data-validate>
+                            <input type="hidden" name="action" value="pay">
+                            <input type="hidden" name="id" value="${b.id}">
+                            <select name="paymentMethod" aria-label="Payment method" required>
+                                <option value="">Payment method</option>
+                                <option value="ESEWA">eSewa</option>
+                                <option value="NMB_BANK">NMB Bank</option>
+                                <option value="KHALTI">Khalti</option>
+                                <option value="CONNECT_IPS">ConnectIPS</option>
+                                <c:if test="${authUser.role == 'STAFF'}">
+                                    <option value="CASH_COUNTER">Cash Counter</option>
+                                </c:if>
+                            </select>
+                            <input name="paymentReference" placeholder="Transaction ref." maxlength="100" required>
+                            <button class="button primary small" type="submit">Pay</button>
+                        </form>
+                    </c:if>
+                    <c:if test="${b.status == 'PAID'}">
+                        <span class="payment-complete"><i class="fa-solid fa-circle-check"></i> Completed</span>
+                    </c:if>
+                    <c:if test="${authUser.role == 'STAFF'}">
+                        <div class="row-actions">
+                            <a class="button small" href="?editId=${b.id}">Update</a>
+                            <form method="post" data-confirm="Delete this bill?">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="${b.id}">
+                                <button class="button danger small" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </c:if>
+                </td>
+            </tr>
+        </c:forEach>
+        <c:if test="${empty bills}">
+            <tr><td colspan="8">No available record found.</td></tr>
+        </c:if>
+        </tbody>
+    </table>
+</section>

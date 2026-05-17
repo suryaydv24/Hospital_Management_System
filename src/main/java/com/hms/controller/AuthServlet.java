@@ -92,7 +92,7 @@ public class AuthServlet extends BaseServlet {
         String password = request.getParameter("password");
         String phone = request.getParameter("phone");
         if (ValidationUtil.isBlank(name) || !ValidationUtil.isEmail(email) || ValidationUtil.isBlank(password) || password.length() < 6 || !ValidationUtil.isPhone(phone)) {
-            request.setAttribute("error", "Please complete all fields with a valid email, phone, and password of at least 6 characters.");
+            request.setAttribute("error", "Please complete all fields with a valid email, a 10 digit phone starting with 97 or 98, and a password of at least 6 characters.");
             forward(request, response, "register");
             return;
         }
@@ -125,7 +125,7 @@ public class AuthServlet extends BaseServlet {
         request.setAttribute("email", email);
         request.setAttribute("phone", phone);
         if (!ValidationUtil.isEmail(email) || !ValidationUtil.isPhone(phone)) {
-            request.setAttribute("error", "Enter a valid registered email and phone number.");
+            request.setAttribute("error", "Enter a valid registered email and a 10 digit phone number starting with 97 or 98.");
             forward(request, response, "forgot-password");
             return;
         }

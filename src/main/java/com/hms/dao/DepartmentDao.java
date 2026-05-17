@@ -11,10 +11,16 @@ import java.util.List;
 public class DepartmentDao {
     public List<Department> findAll(String keyword) throws SQLException {
         List<Department> list = new ArrayList<>();
-        String sql = "SELECT * FROM departments WHERE (? IS NULL OR name LIKE ? OR description LIKE ?) ORDER BY name";
+        Integer searchId = parseSearchId(keyword);
+        if (searchId != null) {
+            Department department = findById(searchId);
+            if (department != null) list.add(department);
+            return list;
+        }
+        String sql = "SELECT * FROM departments WHERE (? IS NULL OR CAST(id AS CHAR) LIKE ? OR name LIKE ? OR description LIKE ?) ORDER BY name";
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             String term = keyword == null || keyword.isBlank() ? null : "%" + keyword.trim() + "%";
-            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term);
+            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term); ps.setString(4, term);
             try (ResultSet rs = ps.executeQuery()) { while (rs.next()) list.add(map(rs)); }
         }
         return list;
@@ -41,5 +47,10 @@ public class DepartmentDao {
     }
     private Department map(ResultSet rs) throws SQLException {
         Department d = new Department(); d.setId(rs.getInt("id")); d.setName(rs.getString("name")); d.setDescription(rs.getString("description")); return d;
+    }
+
+    private Integer parseSearchId(String keyword) {
+        if (keyword == null || !keyword.trim().matches("\\d+")) return null;
+        try { return Integer.parseInt(keyword.trim()); } catch (NumberFormatException e) { return null; }
     }
 }

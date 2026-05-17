@@ -16,10 +16,10 @@
     <%@ include file="common/flash.jspf" %>
     <form method="post" action="${pageContext.request.contextPath}/forgot-password" data-validate>
         <label>Email
-            <input type="email" name="email" value="${email}" required>
+            <input type="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a valid email address" name="email" value="${email}" required>
         </label>
         <label>Registered phone
-            <input type="text" name="phone" value="${phone}" pattern="[0-9+() -]{7,20}" required>
+            <input type="text" name="phone" value="${phone}" pattern="(97|98)[0-9]{8}" maxlength="10" title="Phone number must be 10 digits and start with 97 or 98" required>
         </label>
         <div class="form-actions">
             <button class="button primary" type="submit">Verify account</button>

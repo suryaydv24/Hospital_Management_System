@@ -11,10 +11,16 @@ import java.util.List;
 public class DoctorDao {
     public List<Doctor> findAll(String keyword) throws SQLException {
         List<Doctor> list = new ArrayList<>();
-        String sql = "SELECT d.*, dep.name department_name FROM doctors d JOIN departments dep ON dep.id=d.department_id WHERE (? IS NULL OR d.name LIKE ? OR d.specialization LIKE ? OR dep.name LIKE ?) ORDER BY d.name";
+        Integer searchId = parseSearchId(keyword);
+        if (searchId != null) {
+            Doctor doctor = findById(searchId);
+            if (doctor != null) list.add(doctor);
+            return list;
+        }
+        String sql = "SELECT d.*, dep.name department_name FROM doctors d JOIN departments dep ON dep.id=d.department_id WHERE (? IS NULL OR CAST(d.id AS CHAR) LIKE ? OR CAST(dep.id AS CHAR) LIKE ? OR d.name LIKE ? OR d.specialization LIKE ? OR d.email LIKE ? OR d.phone LIKE ? OR dep.name LIKE ?) ORDER BY d.name";
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             String term = keyword == null || keyword.isBlank() ? null : "%" + keyword.trim() + "%";
-            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term); ps.setString(4, term);
+            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term); ps.setString(4, term); ps.setString(5, term); ps.setString(6, term); ps.setString(7, term); ps.setString(8, term);
             try (ResultSet rs = ps.executeQuery()) { while (rs.next()) list.add(map(rs)); }
         }
         return list;
@@ -45,5 +51,10 @@ public class DoctorDao {
     }
     private Doctor map(ResultSet rs) throws SQLException {
         Doctor d = new Doctor(); d.setId(rs.getInt("id")); d.setDepartmentId(rs.getInt("department_id")); d.setDepartmentName(rs.getString("department_name")); d.setName(rs.getString("name")); d.setSpecialization(rs.getString("specialization")); d.setEmail(rs.getString("email")); d.setPhone(rs.getString("phone")); d.setActive(rs.getBoolean("active")); return d;
+    }
+
+    private Integer parseSearchId(String keyword) {
+        if (keyword == null || !keyword.trim().matches("\\d+")) return null;
+        try { return Integer.parseInt(keyword.trim()); } catch (NumberFormatException e) { return null; }
     }
 }

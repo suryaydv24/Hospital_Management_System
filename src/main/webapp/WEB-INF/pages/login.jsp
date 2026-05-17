@@ -18,7 +18,7 @@
     </c:if>
     <form method="post" action="${pageContext.request.contextPath}/login" data-validate>
         <label>Email
-            <input type="email" name="email" required>
+            <input type="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a valid email address" name="email" required>
         </label>
         <label>Password
             <input type="password" name="password" minlength="6" required>

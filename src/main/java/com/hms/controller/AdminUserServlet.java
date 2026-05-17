@@ -39,7 +39,7 @@ public class AdminUserServlet extends BaseServlet {
             String password = req.getParameter("password");
             boolean updatePassword = !ValidationUtil.isBlank(password);
             if (ValidationUtil.isBlank(u.getName()) || !ValidationUtil.isEmail(u.getEmail()) || !ValidationUtil.isPhone(u.getPhone()) || ("create".equals(action) && !updatePassword)) {
-                flash(req, "error", "Please enter valid user details.");
+                flash(req, "error", "Please enter valid user details. Phone must be 10 digits starting with 97 or 98, and email must be valid.");
             } else if ("update".equals(action)) {
                 if (updatePassword) u.setPasswordHash(PasswordUtil.hash(password));
                 dao.update(u, updatePassword); flash(req, "success", "User updated successfully.");

@@ -73,6 +73,9 @@ CREATE TABLE bills (
     description VARCHAR(500) NOT NULL,
     amount DECIMAL(10,2) NOT NULL,
     status ENUM('UNPAID','PAID') NOT NULL DEFAULT 'UNPAID',
+    payment_method VARCHAR(40),
+    payment_reference VARCHAR(100),
+    paid_at TIMESTAMP NULL,
     bill_date DATE NOT NULL,
     CONSTRAINT fk_bill_patient FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE CASCADE
 );

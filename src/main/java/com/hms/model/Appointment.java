@@ -26,6 +26,7 @@ public class Appointment {
     public void setDoctorName(String doctorName) { this.doctorName = doctorName; }
     public LocalDateTime getAppointmentTime() { return appointmentTime; }
     public void setAppointmentTime(LocalDateTime appointmentTime) { this.appointmentTime = appointmentTime; }
+    public boolean isFuture() { return appointmentTime != null && appointmentTime.isAfter(LocalDateTime.now()); }
     public String getReason() { return reason; }
     public void setReason(String reason) { this.reason = reason; }
     public String getStatus() { return status; }

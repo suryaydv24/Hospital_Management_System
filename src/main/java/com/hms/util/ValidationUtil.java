@@ -8,8 +8,8 @@ import java.util.regex.Pattern;
 
 /** Common server-side validation helpers used by controllers. */
 public final class ValidationUtil {
-    private static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
-    private static final Pattern PHONE = Pattern.compile("^[0-9+() -]{7,20}$");
+    private static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    private static final Pattern PHONE = Pattern.compile("^(97|98)\\d{8}$");
 
     private ValidationUtil() {
     }
@@ -19,11 +19,11 @@ public final class ValidationUtil {
     }
 
     public static boolean isEmail(String value) {
-        return value != null && EMAIL.matcher(value).matches();
+        return value != null && EMAIL.matcher(value.trim()).matches();
     }
 
     public static boolean isPhone(String value) {
-        return value != null && PHONE.matcher(value).matches();
+        return value != null && PHONE.matcher(value.trim()).matches();
     }
 
     public static String phoneDigits(String value) {

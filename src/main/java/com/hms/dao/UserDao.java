@@ -31,11 +31,17 @@ public class UserDao {
 
     public List<User> findAll(String keyword, Role role) throws SQLException {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT * FROM users WHERE (? IS NULL OR name LIKE ? OR email LIKE ? OR phone LIKE ?) AND (? IS NULL OR role=?) ORDER BY created_at DESC";
+        Integer searchId = parseSearchId(keyword);
+        if (searchId != null) {
+            User user = findById(searchId);
+            if (user != null && (role == null || user.getRole() == role)) users.add(user);
+            return users;
+        }
+        String sql = "SELECT * FROM users WHERE (? IS NULL OR CAST(id AS CHAR) LIKE ? OR name LIKE ? OR email LIKE ? OR phone LIKE ?) AND (? IS NULL OR role=?) ORDER BY created_at DESC";
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             String term = keyword == null || keyword.isBlank() ? null : "%" + keyword.trim() + "%";
-            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term); ps.setString(4, term);
-            ps.setString(5, role == null ? null : role.name()); ps.setString(6, role == null ? null : role.name());
+            ps.setString(1, term); ps.setString(2, term); ps.setString(3, term); ps.setString(4, term); ps.setString(5, term);
+            ps.setString(6, role == null ? null : role.name()); ps.setString(7, role == null ? null : role.name());
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) users.add(map(rs));
             }
@@ -108,5 +114,10 @@ public class UserDao {
         user.setActive(rs.getBoolean("active"));
         user.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
         return user;
+    }
+
+    private Integer parseSearchId(String keyword) {
+        if (keyword == null || !keyword.trim().matches("\\d+")) return null;
+        try { return Integer.parseInt(keyword.trim()); } catch (NumberFormatException e) { return null; }
     }
 }

@@ -33,7 +33,7 @@ public class DoctorServlet extends BaseServlet {
             if ("delete".equals(action)) { dao.delete(ValidationUtil.parseInt(req.getParameter("id"), 0)); flash(req, "success", "Doctor deleted successfully."); }
             else {
                 Doctor d = new Doctor(); d.setId(ValidationUtil.parseInt(req.getParameter("id"), 0)); d.setDepartmentId(ValidationUtil.parseInt(req.getParameter("departmentId"), 0)); d.setName(req.getParameter("name")); d.setSpecialization(req.getParameter("specialization")); d.setEmail(req.getParameter("email")); d.setPhone(req.getParameter("phone")); d.setActive(req.getParameter("active") != null);
-                if (d.getDepartmentId() < 1 || ValidationUtil.isBlank(d.getName()) || ValidationUtil.isBlank(d.getSpecialization()) || !ValidationUtil.isEmail(d.getEmail()) || !ValidationUtil.isPhone(d.getPhone())) flash(req, "error", "Please enter valid doctor details.");
+                if (d.getDepartmentId() < 1 || ValidationUtil.isBlank(d.getName()) || ValidationUtil.isBlank(d.getSpecialization()) || !ValidationUtil.isEmail(d.getEmail()) || !ValidationUtil.isPhone(d.getPhone())) flash(req, "error", "Please enter valid doctor details. Phone must be 10 digits starting with 97 or 98, and email must be valid.");
                 else if ("update".equals(action)) { dao.update(d); flash(req, "success", "Doctor updated successfully."); }
                 else { dao.create(d); flash(req, "success", "Doctor added successfully."); }
             }

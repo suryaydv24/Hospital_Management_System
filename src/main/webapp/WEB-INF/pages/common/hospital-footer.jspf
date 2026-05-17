@@ -54,7 +54,7 @@
                 <form class="footer-newsletter" data-newsletter>
                     <label for="footer-email">Newsletter</label>
                     <div>
-                        <input id="footer-email" type="email" name="newsletterEmail" placeholder="Email address" aria-label="Email address">
+                        <input id="footer-email" type="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a valid email address" name="newsletterEmail" placeholder="Email address" aria-label="Email address">
                         <button type="submit">Subscribe</button>
                     </div>
                     <span class="footer-newsletter-message" aria-live="polite"></span>

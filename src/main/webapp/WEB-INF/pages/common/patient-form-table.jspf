@@ -1,1 +1,48 @@
-<section class="panel"><form method="post" class="grid-form" data-validate><input type="hidden" name="action" value="${empty editPatient ? 'create' : 'update'}"><input type="hidden" name="id" value="${editPatient.id}"><label>Name <input name="name" value="${editPatient.name}" required></label><label>Gender <select name="gender" required><option value="Female" ${editPatient.gender == 'Female' ? 'selected' : ''}>Female</option><option value="Male" ${editPatient.gender == 'Male' ? 'selected' : ''}>Male</option><option value="Other" ${editPatient.gender == 'Other' ? 'selected' : ''}>Other</option></select></label><label>Date of Birth <input type="date" name="dob" value="${editPatient.dob}"></label><label>Blood Group <input name="bloodGroup" value="${editPatient.bloodGroup}"></label><label>Phone <input name="phone" value="${editPatient.phone}" pattern="[0-9+() -]{7,20}" required></label><label>Email <input type="email" name="email" value="${editPatient.email}" required></label><label class="full">Address <textarea name="address">${editPatient.address}</textarea></label><label class="full">Medical History <textarea name="medicalHistory">${editPatient.medicalHistory}</textarea></label><div class="form-actions full"><button class="button primary" type="submit">Save</button><a class="button ghost" href="${pageContext.request.requestURI}">Cancel</a></div></form></section><section class="panel"><form class="search"><input name="q" value="${param.q}" placeholder="Search patients"><button class="button ghost" type="submit">Search</button></form><table><thead><tr><th>Name</th><th>Gender</th><th>Phone</th><th>Email</th><th>View Details</th><th>Actions</th></tr></thead><tbody><c:forEach var="p" items="${patients}"><tr><td>${p.name}</td><td>${p.gender}</td><td>${p.phone}</td><td>${p.email}</td><td>${p.medicalHistory}</td><td class="row-actions"><a class="button small" href="?editId=${p.id}">Update</a><form method="post" data-confirm="Delete this patient?"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${p.id}"><button class="button danger small" type="submit">Delete</button></form></td></tr></c:forEach></tbody></table></section>
+<section class="panel">
+    <form method="post" class="grid-form" data-validate data-focus-cycle>
+        <input type="hidden" name="action" value="${empty editPatient ? 'create' : 'update'}">
+        <input type="hidden" name="id" value="${editPatient.id}">
+        <label>Name <input name="name" value="${editPatient.name}" data-focus-order="1" required></label>
+        <label>Gender <select name="gender" data-focus-order="3" required><option value="Female" ${editPatient.gender == 'Female' ? 'selected' : ''}>Female</option><option value="Male" ${editPatient.gender == 'Male' ? 'selected' : ''}>Male</option><option value="Other" ${editPatient.gender == 'Other' ? 'selected' : ''}>Other</option></select></label>
+        <label>Date of Birth <input type="date" name="dob" value="${editPatient.dob}" data-no-future-date data-focus-order="2"></label>
+        <label>Blood Group <input name="bloodGroup" value="${editPatient.bloodGroup}"></label>
+        <label>Phone <input name="phone" value="${editPatient.phone}" pattern="(97|98)[0-9]{8}" maxlength="10" title="Phone number must be 10 digits and start with 97 or 98" data-focus-order="4" required></label>
+        <label>Email <input type="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a valid email address" name="email" value="${editPatient.email}" required></label>
+        <label class="full">Address <textarea name="address" data-focus-order="5">${editPatient.address}</textarea></label>
+        <label class="full">Medical History <textarea name="medicalHistory">${editPatient.medicalHistory}</textarea></label>
+        <div class="form-actions full"><button class="button primary" type="submit" data-focus-order="6">Save</button><a class="button ghost" href="${pageContext.request.requestURI}" data-focus-order="7">Cancel</a></div>
+    </form>
+</section>
+<section class="panel">
+    <form class="search">
+        <input name="q" value="${param.q}" placeholder="Search patients by ID, name, email, or phone">
+        <button class="button ghost" type="submit">Search</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Gender</th><th>Phone</th><th>Email</th><th>View Details</th><th>Actions</th></tr></thead>
+        <tbody>
+        <c:forEach var="p" items="${patients}">
+            <tr>
+                <td>${p.id}</td>
+                <td>${p.name}</td>
+                <td>${p.gender}</td>
+                <td>${p.phone}</td>
+                <td>${p.email}</td>
+                <td>${p.medicalHistory}</td>
+                <td class="row-actions">
+                    <a class="button small" href="${pageContext.request.contextPath}/${authUser.role == 'STAFF' ? 'staff' : 'user'}/patient-report?id=${p.id}">Report</a>
+                    <a class="button small" href="?editId=${p.id}">Update</a>
+                    <form method="post" data-confirm-dialog="Are you sure you want to delete this patient? This action cannot be undone.">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="${p.id}">
+                        <button class="button danger small" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </c:forEach>
+        <c:if test="${empty patients}">
+            <tr><td colspan="7">No available record found.</td></tr>
+        </c:if>
+        </tbody>
+    </table>
+</section>

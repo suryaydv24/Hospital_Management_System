@@ -1,1 +1,50 @@
-<section class="panel"><form method="post" class="grid-form" data-validate><input type="hidden" name="action" value="${empty editAppointment ? 'create' : 'update'}"><input type="hidden" name="id" value="${editAppointment.id}"><label>Patient <select name="patientId" required><c:forEach var="p" items="${patients}"><option value="${p.id}" ${editAppointment.patientId == p.id ? 'selected' : ''}>${p.name}</option></c:forEach></select></label><label>Doctor <select name="doctorId" required><c:forEach var="d" items="${doctors}"><option value="${d.id}" ${editAppointment.doctorId == d.id ? 'selected' : ''}>${d.name} - ${d.specialization}</option></c:forEach></select></label><label>Date and Time <input type="datetime-local" name="appointmentTime" value="${editAppointment.appointmentTime}" required></label><c:if test="${authUser.role == 'STAFF'}"><label>Status <select name="status"><option value="PENDING" ${editAppointment.status == 'PENDING' ? 'selected' : ''}>Pending</option><option value="APPROVED" ${editAppointment.status == 'APPROVED' ? 'selected' : ''}>Approved</option><option value="COMPLETED" ${editAppointment.status == 'COMPLETED' ? 'selected' : ''}>Completed</option><option value="CANCELLED" ${editAppointment.status == 'CANCELLED' ? 'selected' : ''}>Cancelled</option></select></label></c:if><label class="full">Reason <textarea name="reason" required>${editAppointment.reason}</textarea></label><label class="full">Notes <textarea name="notes">${editAppointment.notes}</textarea></label><div class="form-actions full"><button class="button primary" type="submit">Save</button><a class="button ghost" href="${pageContext.request.requestURI}">Cancel</a></div></form></section><section class="panel"><form class="search"><input name="q" value="${param.q}" placeholder="Search appointments"><button class="button ghost" type="submit">Search</button></form><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>View Details</th><th>Actions</th></tr></thead><tbody><c:forEach var="a" items="${appointments}"><tr><td>${a.patientName}</td><td>${a.doctorName}</td><td>${a.appointmentTime}</td><td><span class="badge">${a.status}</span></td><td>${a.reason}</td><td class="row-actions"><a class="button small" href="?editId=${a.id}">Update</a><form method="post" data-confirm="Delete this appointment?"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${a.id}"><button class="button danger small" type="submit">Delete</button></form></td></tr></c:forEach></tbody></table></section>
+<section class="panel">
+    <form method="post" class="grid-form" data-validate>
+        <input type="hidden" name="action" value="${empty editAppointment ? 'create' : 'update'}">
+        <input type="hidden" name="id" value="${editAppointment.id}">
+        <label>Patient <select name="patientId" required><c:forEach var="p" items="${patients}"><option value="${p.id}" ${editAppointment.patientId == p.id ? 'selected' : ''}>${p.name}</option></c:forEach></select></label>
+        <label>Doctor <select name="doctorId" required><c:forEach var="d" items="${doctors}"><option value="${d.id}" ${editAppointment.doctorId == d.id ? 'selected' : ''}>${d.name} - ${d.specialization}</option></c:forEach></select></label>
+        <label>Date and Time <input type="datetime-local" name="appointmentTime" value="${editAppointment.appointmentTime}" data-no-past-datetime required></label>
+        <c:if test="${authUser.role == 'STAFF'}">
+            <label>Status <select name="status"><option value="PENDING" ${editAppointment.status == 'PENDING' ? 'selected' : ''}>Pending</option><option value="APPROVED" ${editAppointment.status == 'APPROVED' ? 'selected' : ''}>Approved</option><option value="COMPLETED" ${editAppointment.status == 'COMPLETED' ? 'selected' : ''}>Completed</option><option value="CANCELLED" ${editAppointment.status == 'CANCELLED' ? 'selected' : ''}>Cancelled</option></select></label>
+        </c:if>
+        <label class="full">Reason <textarea name="reason" required>${editAppointment.reason}</textarea></label>
+        <label class="full">Notes <textarea name="notes">${editAppointment.notes}</textarea></label>
+        <div class="form-actions full">
+            <button class="button primary" type="submit">Save</button>
+            <a class="button ghost" href="${pageContext.request.requestURI}">Cancel</a>
+        </div>
+    </form>
+</section>
+<section class="panel">
+    <form class="search">
+        <input name="q" value="${param.q}" placeholder="Search appointments by ID, patient, doctor, or status">
+        <button class="button ghost" type="submit">Search</button>
+    </form>
+    <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>View Details</th><th>Actions</th></tr></thead>
+        <tbody>
+            <c:forEach var="a" items="${appointments}">
+                <tr>
+                    <td>${a.id}</td>
+                    <td>${a.patientName}</td>
+                    <td>${a.doctorName}</td>
+                    <td>${a.appointmentTime}</td>
+                    <td><span class="badge">${a.status}</span></td>
+                    <td>${a.reason}</td>
+                    <td class="row-actions">
+                        <a class="button small" href="?editId=${a.id}">Update</a>
+                        <form method="post" data-confirm="${a.future ? 'Cancel this future appointment?' : 'Delete this appointment?'}">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="id" value="${a.id}">
+                            <button class="button danger small" type="submit">${a.future ? 'Cancel' : 'Delete'}</button>
+                        </form>
+                    </td>
+                </tr>
+            </c:forEach>
+            <c:if test="${empty appointments}">
+                <tr><td colspan="7">No available record found.</td></tr>
+            </c:if>
+        </tbody>
+    </table>
+</section>
